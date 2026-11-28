@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONA TILI AI — Milliy Sertifikat Professional Platforma</title>
+  <meta name="description" content="Ona tili va adabiyot milliy sertifikatiga professional tayyorlov. Testlar, nazariya, esse tahlili, mock-imtihon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" onclick="nav('home')">
+        <div class="brand-mark">AI</div>
+        <div class="brand-text">
+          <span class="brand-name">ONA TILI</span>
+          <span class="brand-sub">Milliy Sertifikat</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Asosiy</div>
+        <a class="nav-item active" data-page="home" href="#"><i>◈</i><span>Bosh sahifa</span></a>
+        <a class="nav-item" data-page="dashboard" href="#"><i>▣</i><span>Dashboard</span></a>
+        <a class="nav-item" data-page="topics" href="#"><i>◉</i><span>Testlar</span></a>
+        <a class="nav-item" data-page="theory" href="#"><i>☰</i><span>Nazariya</span></a>
+        <div class="nav-label">Amaliyot</div>
+        <a class="nav-item" data-page="essay" href="#"><i>✎</i><span>Esse + tahlil</span></a>
+        <a class="nav-item" data-page="texts" href="#"><i>📚</i><span>Matn + savol</span></a>
+        <a class="nav-item" data-page="mock" href="#"><i>◎</i><span>Mock-imtihon</span></a>
+        <a class="nav-item" data-page="results" href="#"><i>↗</i><span>Natijalar</span></a>
+        <div class="nav-label">Yordam</div>
+        <a class="nav-item" data-page="guide" href="#"><i>?</i><span>Qo‘llanma</span></a>
+      </nav>
+      <div class="sidebar-cta">
+        <button class="btn btn-primary btn-block" onclick="nav('topics')">Testni boshlash</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="topbar-page" id="pageTitle">Bosh sahifa</div>
+        <div class="topbar-right">
+          <div class="pill">2026 · Milliy sertifikat</div>
+        </div>
+      </header>
+
+      <div class="view" id="view">
+        <!-- HOME -->
+        <section class="page show" id="p-home">
+          <div class="hero">
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+              <div class="chip">Professional EdTech · O‘zbekiston</div>
+              <h1>Ona tili va adabiyot<br><span class="text-gradient">milliy sertifikat</span><br>platformasi</h1>
+              <p class="hero-lead">Testlar · Nazariya · Esse tahlili · Mock-imtihon · PDF sertifikat. Bitta joyda, zamonaviy va chuqur tayyorgarlik.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" onclick="nav('topics')">Testlarga o‘tish</button>
+                <button class="btn btn-glass btn-lg" onclick="nav('essay')">Esse yozish</button>
+                <button class="btn btn-ghost btn-lg" onclick="nav('mock')">Mock-imtihon</button>
+              </div>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric"><strong>8</strong><span>Mavzu</span></div>
+              <div class="metric"><strong id="qTotal">600+</strong><span>Savol</span></div>
+              <div class="metric"><strong>Esse</strong><span>AI tahlil</span></div>
+              <div class="metric"><strong>PDF</strong><span>Sertifikat</span></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Nima uchun ONA TILI AI?</h2>
+              <p>Imtihonga tayyorlanish uchun to‘liq ekotizim</p>
+            </div>
+            <div class="bento">
+              <article class="bento-card bento-lg" onclick="nav('topics')">
+                <div class="bento-icon">📝</div>
+                <h3>Mavzuli testlar</h3>
+                <p>Imlo, leksika, morfologiya, sintaksis, adabiyot va matn tahlili — har biri alohida chuqur blok.</p>
+              </article>
+              <article class="bento-card" onclick="nav('essay')">
+                <div class="bento-icon">✍️</div>
+                <h3>Esse + tahlil</h3>
+                <p>Yozing. Tuzilma, hajm, mantiq va til boyligi bo‘yicha ball oling.</p>
+              </article>
+              <article class="bento-card" onclick="nav('mock')">
+                <div class="bento-icon">🎯</div>
+                <h3>Mock-imtihon</h3>
+                <p>40 ta aralash savol. Real imtihon muhiti.</p>
+              </article>
+              <article class="bento-card" onclick="nav('theory')">
+                <div class="bento-icon">📖</div>
+                <h3>Nazariya</h3>
+                <p>Har bir mavzu bo‘yicha qisqa, aniq materiallar.</p>
+              </article>
+              <article class="bento-card" onclick="nav('dashboard')">
+                <div class="bento-icon">📊</div>
+                <h3>Progress</h3>
+                <p>Natijalar saqlanadi. Zaif joylaringizni ko‘ring.</p>
+              </article>
+              <article class="bento-card" onclick="nav('texts')">
+                <div class="bento-icon">📚</div>
+                <h3>Matn + savol</h3>
+                <p>10 badiiy + 10 ilmiy matn. O‘qing, tahlil qiling, savol yeching.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Tezkor start</h2></div>
+            <div class="quick-row" id="quickRow"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Platforma haqida</h2>
+              <p>Nima uchun bu loyiha yirik va professional?</p>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <h3 class="panel-title">Kontent</h3>
+                <ul class="checklist" style="max-width:none;margin:0;text-align:left">
+                  <li>8 ta asosiy mavzu bo‘yicha chuqur test banki</li>
+                  <li>Har mavzu uchun kengaytirilgan savollar (600+)</li>
+                  <li>Nazariy materiallar — imlo, leksika, morfologiya, sintaksis, adabiyot…</li>
+                  <li>Esse yozish + ball, daraja, tavsiyalar</li>
+                  <li>Mock-imtihon (40 ta aralash savol)</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <h3 class="panel-title">Texnologiya</h3>
+                <ul class="checklist" style="max-width:none;margin:0;text-align:left">
+                  <li>Faqat HTML, CSS, JavaScript — backend shart emas</li>
+                  <li>Natijalar brauzerda saqlanadi (localStorage)</li>
+                  <li>PDF sertifikat (jsPDF)</li>
+                  <li>Admin panel statistikasi</li>
+                  <li>Zamonaviy dark UI, responsive dizayn</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="page" id="p-dashboard">
+          <div class="section-head">
+            <h2>Dashboard</h2>
+            <p>Sizning umumiy ko‘rsatkichlaringiz</p>
+          </div>
+          <div class="stats-row" id="dashStats"></div>
+          <div class="grid-2">
+            <div class="panel">
+              <h3 class="panel-title">Mavzular progressi</h3>
+              <div id="dashProgress"></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title">So‘nggi natijalar</h3>
+              <div id="dashRecent"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOPICS -->
+        <section class="page" id="p-topics">
+          <div class="section-head">
+            <h2>Testlar</h2>
+            <p>Mavzuni tanlang · Natijalar avtomatik saqlanadi</p>
+          </div>
+          <div class="topics" id="topicsGrid"></div>
+        </section>
+
+        <!-- THEORY -->
+        <section class="page" id="p-theory">
+          <div class="section-head">
+            <h2>Nazariya</h2>
+            <p>Qisqa va tushunarli materiallar</p>
+          </div>
+          <div class="theory-grid">
+            <div class="theory-side" id="theorySide"></div>
+            <div class="panel theory-body" id="theoryBody">
+              <p class="dim">Chapdan mavzuni tanlang.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ESSAY -->
+        <section class="page" id="p-essay">
+          <div class="section-head">
+            <h2>Esse yozish va tahlil</h2>
+            <p>Yozing — tuzilma, hajm, mantiq va til bo‘yicha professional tahlil oling</p>
+          </div>
+          <div class="essay-grid">
+            <div class="essay-main">
+              <div class="panel">
+                <h3 class="panel-title">Namuna mavzular</h3>
+                <div class="topic-chips" id="essayTopics"></div>
+              </div>
+              <div class="panel" style="margin-top:16px">
+                <h3 class="panel-title">Yozish</h3>
+                <input class="field" id="essayTitle" placeholder="Sarlavha (ixtiyoriy)">
+                <textarea class="field area" id="essayText" rows="14" placeholder="Esse matnini yozing yoki joylashtiring..."></textarea>
+                <div class="essay-bar">
+                  <span id="wCount">0 so‘z</span>
+                  <span id="cCount">0 belgi</span>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" onclick="analyzeEssay()">Tahlil qilish</button>
+                  <button class="btn btn-ghost" onclick="clearEssay()">Tozalash</button>
+                  <button class="btn btn-ghost" onclick="downloadEssay()">Saqlash</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel essay-side sticky-panel">
+              <h3 class="panel-title">Tahlil</h3>
+              <div id="essayPlaceholder" class="dim">
+                Esse yozib «Tahlil qilish» ni bosing.<br><br>
+                Tekshiriladi: hajm · tuzilma · bog‘lovchilar · til boyligi · ball
+              </div>
+              <div id="essayOut" hidden></div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- TEXTS -->
+        <section class="page" id="p-texts">
+          <div class="section-head">
+            <h2>Matn o‘qish va savollar</h2>
+            <p>Badiiy (10) va ilmiy (10) matnlar · O‘qing, savollarni yeching</p>
+          </div>
+          <div class="text-tabs">
+            <button class="tab-btn on" data-tab="badiiy" onclick="switchTextTab('badiiy')">Badiiy matnlar</button>
+            <button class="tab-btn" data-tab="ilmiy" onclick="switchTextTab('ilmiy')">Ilmiy matnlar</button>
+          </div>
+          <div id="textsList" class="texts-list"></div>
+        </section>
+
+        <!-- TEXT READER -->
+        <section class="page" id="p-text-read">
+          <div class="text-reader">
+            <div class="quiz-head">
+              <button class="btn btn-ghost" onclick="nav('texts')">← Ro‘yxat</button>
+              <div class="quiz-meta">
+                <strong id="trTitle">Matn</strong>
+                <span id="trMeta"></span>
+              </div>
+              <div></div>
+            </div>
+            <div class="panel text-body" id="trBody"></div>
+            <div class="panel" style="margin-top:16px">
+              <h3 class="panel-title">Savollar</h3>
+              <div id="trQs"></div>
+              <div class="btn-row" style="margin-top:16px">
+                <button class="btn btn-primary" onclick="finishTextQuiz()">Javoblarni tekshirish</button>
+              </div>
+              <div id="trResult" hidden style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MOCK -->
+        <section class="page" id="p-mock">
+          <div class="section-head">
+            <h2>Mock-imtihon</h2>
+            <p>40 ta aralash savol · Real muhit</p>
+          </div>
+          <div class="panel mock-card">
+            <div class="mock-visual">◎</div>
+            <h3>To‘liq formatdagi sinov</h3>
+            <p class="dim">Barcha mavzulardan aralash · Natija saqlanadi · PDF sertifikat</p>
+            <ul class="checklist">
+              <li>40 ta savol</li>
+              <li>Vaqt o‘zingiz boshqarasiz</li>
+              <li>Batafsil natija va progress</li>
+            </ul>
+            <button class="btn btn-primary btn-lg" onclick="startMock()">Imtihonni boshlash</button>
+          </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="page" id="p-quiz">
+          <div class="quiz">
+            <div class="quiz-head">
+              <button class="btn btn-ghost" onclick="exitQuiz()">← Chiqish</button>
+              <div class="quiz-meta">
+                <strong id="qTopic">Mavzu</strong>
+                <span><span id="qCur">1</span> / <span id="qTot">40</span></span>
+              </div>
+              <div class="timer" id="timer">00:00</div>
+            </div>
+            <div class="track"><div class="track-fill" id="track"></div></div>
+            <div class="panel q-card">
+              <div class="q-label" id="qLabel">Savol 1</div>
+              <h2 class="q-text" id="qText"></h2>
+              <div class="opts" id="opts"></div>
+            </div>
+            <div class="quiz-nav">
+              <button class="btn btn-ghost" id="btnPrev" onclick="prevQ()" disabled>Oldingi</button>
+              <button class="btn btn-primary" id="btnNext" onclick="nextQ()">Keyingi</button>
+              <button class="btn btn-success" id="btnFinish" onclick="finishQ()" hidden>Yakunlash</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESULT -->
+        <section class="page" id="p-result">
+          <div class="panel result-card">
+            <div class="result-emoji" id="rEmoji">🎉</div>
+            <h2 id="rTitle">Tabriklaymiz!</h2>
+            <p class="result-score">Natija: <strong id="rPct">0%</strong></p>
+            <div class="result-grid">
+              <div><span>To‘g‘ri</span><b id="rOk">0</b></div>
+              <div><span>Noto‘g‘ri</span><b id="rBad">0</b></div>
+              <div><span>Jami</span><b id="rAll">0</b></div>
+            </div>
+            <div class="btn-col">
+              <button class="btn btn-primary" onclick="makeCert()">PDF Sertifikat</button>
+              <button class="btn btn-ghost" onclick="nav('topics')">Boshqa test</button>
+              <button class="btn btn-ghost" onclick="retryQ()">Qayta ishlash</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section class="page" id="p-results">
+          <div class="section-head">
+            <h2>Natijalarim</h2>
+            <p>Barcha testlar va mock-imtihonlar</p>
+          </div>
+          <div id="hist" class="hist"></div>
+        </section>
+
+        <!-- GUIDE -->
+        <section class="page" id="p-guide">
+          <div class="section-head"><h2>Qo‘llanma</h2></div>
+          <div class="panel prose">
+            <h3>Qanday foydalanish</h3>
+            <ol>
+              <li><strong>Dashboard</strong> — progress va statistika.</li>
+              <li><strong>Testlar</strong> — mavzuli mashqlar.</li>
+              <li><strong>Nazariya</strong> — qisqa material, keyin test.</li>
+              <li><strong>Esse</strong> — yozing va avtomatik tahlil oling.</li>
+              <li><strong>Mock-imtihon</strong> — 40 ta aralash savol.</li>
+              <li>Yaxshi natijadan so‘ng <strong>PDF sertifikat</strong>.</li>
+            </ol>
+            <h3>Esse tahlili</h3>
+            <ul>
+              <li>Hajm (tavsiya: 180–350 so‘z)</li>
+              <li>Kirish · asosiy qism · xulosa</li>
+              <li>Mantiqiy bog‘lovchilar</li>
+              <li>Takrorlar va til boyligi</li>
+              <li>Ball va tavsiyalar</li>
+            </ul>
+            <p class="note">O‘quv platformasi. Rasmiy imtihon mezonlari Bilimni baholash agentligi tomonidan belgilanadi.</p>
+          </div>
+        </section>
+
+        <!-- ADMIN LOGIN -->
+        <section class="page" id="p-admin-login">
+          <div class="admin-login panel">
+            <div class="admin-mark">ADMIN</div>
+            <h2>Boshqaruv paneli</h2>
+            <p class="dim">Faqat administrator</p>
+            <form id="adminForm" onsubmit="return adminLogin(event)">
+              <label class="lbl">Login</label>
+              <input class="field" id="aLogin" required autocomplete="username">
+              <label class="lbl">Parol</label>
+              <input class="field" type="password" id="aPass" required autocomplete="current-password">
+              <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+              <p class="err" id="aErr" hidden></p>
+            </form>
+          </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section class="page" id="p-admin">
+          <div class="section-head flex-b">
+            <div>
+              <h2>Admin Dashboard</h2>
+              <p class="dim">To‘liq boshqaruv paneli · Statistika · Kontent · Eksport</p>
+            </div>
+            <button class="btn btn-ghost" onclick="adminOut()">Chiqish</button>
+          </div>
+          <div class="stats-row" id="adminStats"></div>
+          <div class="admin-tabs">
+            <button class="tab-btn on" data-atab="overview" onclick="adminTab('overview')">Umumiy</button>
+            <button class="tab-btn" data-atab="results" onclick="adminTab('results')">Natijalar</button>
+            <button class="tab-btn" data-atab="content" onclick="adminTab('content')">Kontent</button>
+            <button class="tab-btn" data-atab="texts" onclick="adminTab('texts')">Matnlar</button>
+            <button class="tab-btn" data-atab="tools" onclick="adminTab('tools')">Vositalar</button>
+          </div>
+          <div id="adminPanels">
+            <div class="admin-pane show" id="ap-overview">
+              <div class="grid-2">
+                <div class="panel">
+                  <h3 class="panel-title">Mavzu bo‘yicha o‘rtacha</h3>
+                  <div id="adminByTopic"></div>
+                </div>
+                <div class="panel">
+                  <h3 class="panel-title">So‘nggi faollik</h3>
+                  <div id="adminActivity"></div>
+                </div>
+              </div>
+            </div>
+            <div class="admin-pane" id="ap-results">
+              <div class="panel">
+                <h3 class="panel-title">Barcha natijalar</h3>
+                <div id="adminTable" class="table-wrap"></div>
+              </div>
+            </div>
+            <div class="admin-pane" id="ap-content">
+              <div class="panel">
+                <h3 class="panel-title">Savollar banki</h3>
+                <div id="adminContent"></div>
+              </div>
+            </div>
+            <div class="admin-pane" id="ap-texts">
+              <div class="panel">
+                <h3 class="panel-title">Matnlar statistikasi</h3>
+                <div id="adminTexts"></div>
+              </div>
+            </div>
+            <div class="admin-pane" id="ap-tools">
+              <div class="panel">
+                <h3 class="panel-title">Vositalar</h3>
+                <div class="btn-row">
+                  <button class="btn btn-ghost" onclick="wipeResults()">Natijalarni tozalash</button>
+                  <button class="btn btn-ghost" onclick="exportJSON()">JSON eksport</button>
+                  <button class="btn btn-ghost" onclick="exportCSV()">CSV eksport</button>
+                  <button class="btn btn-primary" onclick="seedDemo()">Demo natijalar qo‘shish</button>
+                </div>
+                <p class="dim" style="margin-top:14px;font-size:.88rem">Demo — test uchun sun’iy natijalar. Tozalash bilan o‘chiriladi.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/questions-extra.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/texts.js"></script>
+  <script src="js/essay.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
